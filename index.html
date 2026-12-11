@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>PLINTH — Analog Ambient Turntable</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-theme="studio">
+  <!-- Subtle background ambient canvas (rain / swiss grid / starlight / vignette) -->
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+  <!-- Subtle analog film grain overlay -->
+  <div class="film-grain" aria-hidden="true"></div>
+  <!-- Soft warm vignette layer (enhanced in Analog Library theme) -->
+  <div class="vignette-layer" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- Minimalist Top Header & Technical Telemetry -->
+    <header class="topbar">
+      <div class="brand-block">
+        <h1 class="brand-title">PLINTH</h1>
+        <span class="brand-model">MODEL 01 // ANALOG AMBIENT DECK</span>
+      </div>
+
+      <div class="telemetry-strip" aria-live="polite">
+        <div class="telemetry-cell">
+          <span class="telemetry-label">STATE</span>
+          <span class="telemetry-value status-indicator">
+            <span class="status-dot" id="status-dot"></span>
+            <span id="readout-state">STANDBY</span>
+          </span>
+        </div>
+        <div class="telemetry-cell">
+          <span class="telemetry-label">SPEED</span>
+          <span class="telemetry-value" id="readout-rpm">0.0 RPM</span>
+        </div>
+        <div class="telemetry-cell">
+          <span class="telemetry-label">PITCH</span>
+          <span class="telemetry-value" id="readout-pitch">+0.0%</span>
+        </div>
+        <div class="telemetry-cell">
+          <span class="telemetry-label">OUTPUT</span>
+          <span class="telemetry-value" id="readout-db">-6.0 dB</span>
+        </div>
+        <div class="telemetry-cell hide-sm">
+          <span class="telemetry-label">PEAK</span>
+          <span class="telemetry-value" id="readout-freq">--- Hz</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Center Stage: Turntable Plinth + Hardware Control Console -->
+    <main class="workspace">
+      <section class="deck-assembly" aria-label="Analog Turntable">
+        <div class="turntable-plinth" id="turntable-plinth">
+          <!-- Corner screws / industrial detail -->
+          <span class="plinth-screw tl" aria-hidden="true"></span>
+          <span class="plinth-screw tr" aria-hidden="true"></span>
+          <span class="plinth-screw bl" aria-hidden="true"></span>
+          <span class="plinth-screw br" aria-hidden="true"></span>
+
+          <!-- Plinth plate engraving -->
+          <div class="plinth-engraving">
+            <span class="engraving-code" id="plinth-track-code">NO DISC LOADED</span>
+            <span class="engraving-sub" id="plinth-track-title">Select or drag a record below</span>
+          </div>
+
+          <!-- Strobe indicator lamp -->
+          <div class="strobe-housing" aria-hidden="true">
+            <span class="strobe-led" id="strobe-led"></span>
+            <span class="strobe-label">QUARTZ LOCK</span>
+          </div>
+
+          <!-- Main Platter Area -->
+          <div class="platter-well" id="platter-dropzone">
+            <!-- Strobe ring marks -->
+            <div class="platter-outer-ring" id="platter-rotor">
+              <div class="strobe-dots" aria-hidden="true"></div>
+              <!-- Matte rubber slipmat (visible when no disc is loaded) -->
+              <div class="slipmat">
+                <div class="slipmat-ring"></div>
+                <div class="slipmat-ring inner"></div>
+                <span class="slipmat-hint" id="slipmat-hint">DROP VINYL HERE</span>
+              </div>
+
+              <!-- Loaded Vinyl Record (hidden until disc is placed) -->
+              <div class="vinyl-disc" id="platter-vinyl" aria-hidden="true">
+                <div class="vinyl-grooves"></div>
+                <div class="vinyl-label" id="platter-vinyl-label">
+                  <span class="label-num" id="label-num">01</span>
+                  <span class="label-title" id="label-title">KYOTO RAIN</span>
+                  <span class="label-spec">33/45 · STEREO</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Fixed room-light specular reflection over rotating vinyl -->
+            <div class="vinyl-sheen" id="vinyl-sheen" aria-hidden="true"></div>
+
+            <!-- Brushed steel center spindle -->
+            <div class="spindle" aria-hidden="true">
+              <div class="spindle-cap"></div>
+            </div>
+          </div>
+
+          <!-- Interactive Tonearm Assembly -->
+          <div class="tonearm-bay">
+            <!-- Resting Cradle -->
+            <button
+              type="button"
+              class="tonearm-cradle"
+              id="tonearm-cradle"
+              title="Click to lift / rest tonearm"
+              aria-label="Tonearm resting cradle"
+            >
+              <span class="cradle-clip"></span>
+              <span class="cradle-label">REST</span>
+            </button>
+
+            <!-- Tonearm Pivot & Rotating Arm -->
+            <div class="tonearm-pivot-base">
+              <div class="pivot-ring"></div>
+              <div class="tonearm-arm" id="tonearm-arm" role="slider" tabindex="0" aria-label="Tonearm" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <div class="counterweight"></div>
+                <div class="arm-tube"></div>
+                <div class="headshell" id="tonearm-headshell">
+                  <div class="headshell-lift"></div>
+                  <div class="cartridge">
+                    <span class="stylus-led" id="stylus-led"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tactile Cue Action Hint -->
+            <button type="button" class="cue-pill" id="cue-button" disabled>
+              <span class="cue-dot"></span>
+              <span id="cue-button-text">CUE ARM</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Tactile Hardware Controls Strip -->
+        <aside class="hardware-strip" aria-label="Analog Mixer Controls">
+          <div class="control-module">
+            <div
+              class="rotary-knob"
+              id="knob-volume"
+              role="slider"
+              tabindex="0"
+              aria-label="Master Volume"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="75"
+            >
+              <div class="knob-ticks" aria-hidden="true"></div>
+              <div class="knob-cap">
+                <span class="knob-indicator"></span>
+              </div>
+            </div>
+            <div class="control-meta">
+              <span class="control-name">VOLUME</span>
+              <span class="control-readout" id="val-volume">-6.0 dB</span>
+            </div>
+          </div>
+
+          <div class="control-divider" aria-hidden="true"></div>
+
+          <div class="control-module">
+            <div
+              class="rotary-knob"
+              id="knob-texture"
+              role="slider"
+              tabindex="0"
+              aria-label="Vinyl Crackle and Tape Hiss Texture"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="42"
+            >
+              <div class="knob-ticks" aria-hidden="true"></div>
+              <div class="knob-cap">
+                <span class="knob-indicator"></span>
+              </div>
+            </div>
+            <div class="control-meta">
+              <span class="control-name">TEXTURE</span>
+              <span class="control-readout" id="val-texture">42%</span>
+            </div>
+          </div>
+
+          <div class="control-divider" aria-hidden="true"></div>
+
+          <div class="control-module">
+            <div
+              class="rotary-knob"
+              id="knob-pitch"
+              role="slider"
+              tabindex="0"
+              aria-label="Pitch Fine Tune"
+              aria-valuemin="-8"
+              aria-valuemax="8"
+              aria-valuenow="0"
+            >
+              <div class="knob-ticks" aria-hidden="true"></div>
+              <div class="knob-cap">
+                <span class="knob-indicator"></span>
+              </div>
+            </div>
+            <div class="control-meta">
+              <span class="control-name">PITCH</span>
+              <span class="control-readout" id="val-pitch">+0.0%</span>
+            </div>
+          </div>
+
+          <div class="control-divider" aria-hidden="true"></div>
+
+          <div class="control-module switch-module">
+            <button
+              type="button"
+              class="rpm-toggle"
+              id="rpm-toggle"
+              role="switch"
+              aria-checked="false"
+              aria-label="Speed 33 or 45 RPM"
+            >
+              <span class="rpm-opt active" data-rpm="33">33</span>
+              <span class="rpm-rocker">
+                <span class="rpm-rocker-thumb"></span>
+              </span>
+              <span class="rpm-opt" data-rpm="45">45</span>
+            </button>
+            <div class="control-meta">
+              <span class="control-name">RPM</span>
+              <span class="control-readout" id="val-rpm">33.3</span>
+            </div>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <!-- Bottom Record Sleeve Dock -->
+    <footer class="sleeve-dock-wrap" aria-label="Record Crate">
+      <div class="dock-header">
+        <span class="dock-label">AMBIENT PRESSINGS // DRAG OR TAP TO LOAD</span>
+        <button type="button" class="eject-btn" id="eject-btn" hidden>EJECT DISC</button>
+      </div>
+      <div class="sleeve-dock" id="sleeve-dock"></div>
+    </footer>
+  </div>
+
+  <!-- Floating Drag Ghost for Record Drag & Drop -->
+  <div class="drag-vinyl-ghost" id="drag-vinyl-ghost" aria-hidden="true">
+    <div class="vinyl-grooves"></div>
+    <div class="vinyl-label" id="ghost-label">
+      <span class="label-num" id="ghost-num">01</span>
+      <span class="label-title" id="ghost-title">KYOTO RAIN</span>
+      <span class="label-spec">PLINTH PRESSING</span>
+    </div>
+    <div class="ghost-spindle-hole"></div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

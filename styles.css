@@ -1,0 +1,1359 @@
+/* ==========================================================================
+   PLINTH — Minimalist Analog Ambient Turntable
+   Design Direction: Braun / Dieter Rams, Teenage Engineering, Jazz Kissa
+   ========================================================================== */
+
+:root {
+  --transition-theme: 1.2s ease;
+  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Default Studio Theme (Braun / Dieter Rams warm anodized neutral) */
+  --bg: #e8e5de;
+  --bg-subtle: #dfdcd3;
+  --surface: #dedad0;
+  --surface-elevated: #ece9e2;
+  --plinth-bg: #d6d2c7;
+  --plinth-edge: #c2bdb0;
+  --platter-bg: #232426;
+  --platter-ring: #3a3c40;
+  --text-primary: #1a1a18;
+  --text-secondary: #626058;
+  --text-muted: #8b887e;
+  --accent: #c85214;
+  --accent-soft: rgba(200, 82, 20, 0.16);
+  --border: rgba(26, 26, 24, 0.14);
+  --border-strong: rgba(26, 26, 24, 0.28);
+  --knob-body: #252627;
+  --knob-cap: #313234;
+  --metal: #b5b1a6;
+  --metal-dark: #6c6a64;
+  --shadow-soft: 0 18px 42px rgba(20, 18, 14, 0.12), 0 2px 6px rgba(20, 18, 14, 0.08);
+  --shadow-disc: 0 12px 28px rgba(0, 0, 0, 0.34);
+  --vignette-opacity: 0;
+  --grain-opacity: 0.032;
+}
+
+/* 01 // KYOTO RAIN (02:14 AM) */
+body[data-theme="kyoto-rain"] {
+  --bg: #131518;
+  --bg-subtle: #181b1f;
+  --surface: #1b1e23;
+  --surface-elevated: #22262d;
+  --plinth-bg: #1a1d22;
+  --plinth-edge: #292e36;
+  --platter-bg: #0f1114;
+  --platter-ring: #2a2f38;
+  --text-primary: #e8e6df;
+  --text-secondary: #8e939c;
+  --text-muted: #5a6069;
+  --accent: #d97706;
+  --accent-soft: rgba(217, 119, 6, 0.18);
+  --border: rgba(232, 230, 223, 0.1);
+  --border-strong: rgba(232, 230, 223, 0.22);
+  --knob-body: #111317;
+  --knob-cap: #1d2128;
+  --metal: #7a808a;
+  --metal-dark: #454a52;
+  --shadow-soft: 0 24px 56px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.4);
+  --shadow-disc: 0 14px 34px rgba(0, 0, 0, 0.65);
+  --vignette-opacity: 0.25;
+  --grain-opacity: 0.04;
+}
+
+/* 02 // LATE SHIFT SUBWAY */
+body[data-theme="late-shift-subway"] {
+  --bg: #e7e5df;
+  --bg-subtle: #dfddd6;
+  --surface: #dcd9d1;
+  --surface-elevated: #efede7;
+  --plinth-bg: #d4d1c8;
+  --plinth-edge: #bcb8ae;
+  --platter-bg: #1c1d1f;
+  --platter-ring: #34363a;
+  --text-primary: #18181b;
+  --text-secondary: #52525b;
+  --text-muted: #7c7c84;
+  --accent: #dc2626;
+  --accent-soft: rgba(220, 38, 38, 0.14);
+  --border: rgba(24, 24, 27, 0.15);
+  --border-strong: rgba(24, 24, 27, 0.3);
+  --knob-body: #1e1e21;
+  --knob-cap: #2b2b2f;
+  --metal: #a6a39a;
+  --metal-dark: #5f5d57;
+  --shadow-soft: 0 18px 40px rgba(24, 24, 27, 0.12), 0 1px 4px rgba(24, 24, 27, 0.08);
+  --shadow-disc: 0 12px 26px rgba(0, 0, 0, 0.3);
+  --vignette-opacity: 0;
+  --grain-opacity: 0.035;
+}
+
+/* 03 // DESERT OBSERVATORY */
+body[data-theme="desert-observatory"] {
+  --bg: #1a1311;
+  --bg-subtle: #211815;
+  --surface: #241b18;
+  --surface-elevated: #2e231f;
+  --plinth-bg: #231a17;
+  --plinth-edge: #382a25;
+  --platter-bg: #130e0c;
+  --platter-ring: #382b26;
+  --text-primary: #f0e7dd;
+  --text-secondary: #a89283;
+  --text-muted: #6e5c50;
+  --accent: #e2a86b;
+  --accent-soft: rgba(226, 168, 107, 0.18);
+  --border: rgba(240, 231, 221, 0.11);
+  --border-strong: rgba(240, 231, 221, 0.24);
+  --knob-body: #16100e;
+  --knob-cap: #261c19;
+  --metal: #9c8678;
+  --metal-dark: #594a41;
+  --shadow-soft: 0 24px 56px rgba(0, 0, 0, 0.58), 0 2px 8px rgba(0, 0, 0, 0.4);
+  --shadow-disc: 0 14px 34px rgba(0, 0, 0, 0.65);
+  --vignette-opacity: 0.35;
+  --grain-opacity: 0.042;
+}
+
+/* 04 // ANALOG LIBRARY */
+body[data-theme="analog-library"] {
+  --bg: #111714;
+  --bg-subtle: #161e1a;
+  --surface: #18201c;
+  --surface-elevated: #202a25;
+  --plinth-bg: #171f1b;
+  --plinth-edge: #28352f;
+  --platter-bg: #0c110e;
+  --platter-ring: #293630;
+  --text-primary: #eae7dc;
+  --text-secondary: #8d978f;
+  --text-muted: #58635b;
+  --accent: #d6d3c4;
+  --accent-soft: rgba(214, 211, 196, 0.16);
+  --border: rgba(234, 231, 220, 0.11);
+  --border-strong: rgba(234, 231, 220, 0.24);
+  --knob-body: #0f1411;
+  --knob-cap: #1b241f;
+  --metal: #879189;
+  --metal-dark: #49524c;
+  --shadow-soft: 0 26px 60px rgba(0, 0, 0, 0.62), 0 2px 8px rgba(0, 0, 0, 0.45);
+  --shadow-disc: 0 14px 36px rgba(0, 0, 0, 0.68);
+  --vignette-opacity: 0.72;
+  --grain-opacity: 0.045;
+}
+
+/* Reset & Base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition:
+    background-color var(--transition-theme),
+    color var(--transition-theme);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Ambient Canvas & Texture Overlays */
+#ambient-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.film-grain {
+  position: fixed;
+  inset: -50%;
+  width: 200%;
+  height: 200%;
+  pointer-events: none;
+  z-index: 1;
+  opacity: var(--grain-opacity);
+  transition: opacity var(--transition-theme);
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+}
+
+.vignette-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: var(--vignette-opacity);
+  transition: opacity var(--transition-theme);
+  background: radial-gradient(
+    circle at 50% 44%,
+    transparent 24%,
+    rgba(6, 9, 7, 0.42) 66%,
+    rgba(3, 5, 4, 0.86) 100%
+  );
+}
+
+/* App Shell */
+.app-shell {
+  position: relative;
+  z-index: 2;
+  min-height: 100dvh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 18px 28px 20px;
+  gap: 16px;
+}
+
+/* Top Bar & Telemetry */
+.topbar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+  transition: border-color var(--transition-theme);
+}
+
+.brand-block {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.brand-title {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(1.65rem, 2.4vw, 2.15rem);
+  letter-spacing: 0.08em;
+  line-height: 1;
+  color: var(--text-primary);
+  transition: color var(--transition-theme);
+}
+
+.brand-model {
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: var(--text-secondary);
+  transition: color var(--transition-theme);
+}
+
+.telemetry-strip {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  transition:
+    background-color var(--transition-theme),
+    border-color var(--transition-theme);
+}
+
+.telemetry-cell {
+  display: flex;
+  flex-direction: column;
+  padding: 5px 12px;
+  border-right: 1px solid var(--border);
+  min-width: 78px;
+  transition: border-color var(--transition-theme);
+}
+
+.telemetry-cell:last-child {
+  border-right: none;
+}
+
+.telemetry-label {
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  transition: color var(--transition-theme);
+}
+
+.telemetry-value {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+  transition: color var(--transition-theme);
+}
+
+.status-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  transition:
+    background-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.status-dot.cued {
+  background: var(--text-secondary);
+}
+
+.status-dot.playing {
+  background: var(--accent);
+}
+
+/* Main Workspace */
+.workspace {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 0;
+}
+
+.deck-assembly {
+  width: 100%;
+  max-width: min(640px, max(340px, calc((100dvh - 310px) * 1.34)));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+/* Turntable Plinth */
+.turntable-plinth {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.34 / 1;
+  background-color: var(--plinth-bg);
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  box-shadow: var(--shadow-soft);
+  transition:
+    background-color var(--transition-theme),
+    border-color var(--transition-theme),
+    box-shadow var(--transition-theme);
+  overflow: visible;
+}
+
+/* Subtle anodized horizontal hairline grain on plinth */
+.turntable-plinth::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 5px;
+  pointer-events: none;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.04) 0%,
+    transparent 24%,
+    rgba(0, 0, 0, 0.04) 100%
+  );
+}
+
+.plinth-screw {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  transition:
+    background-color var(--transition-theme),
+    border-color var(--transition-theme);
+}
+
+.plinth-screw::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 5px;
+  height: 1px;
+  background: var(--border-strong);
+  transform: translate(-50%, -50%) rotate(32deg);
+}
+
+.plinth-screw.tl { top: 10px; left: 10px; }
+.plinth-screw.tr { top: 10px; right: 10px; }
+.plinth-screw.bl { bottom: 10px; left: 10px; }
+.plinth-screw.br { bottom: 10px; right: 10px; }
+
+.plinth-engraving {
+  position: absolute;
+  left: 24px;
+  bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.engraving-code {
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  color: var(--text-secondary);
+  transition: color var(--transition-theme);
+}
+
+.engraving-sub {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 13px;
+  color: var(--text-primary);
+  opacity: 0.85;
+  transition: color var(--transition-theme);
+}
+
+.strobe-housing {
+  position: absolute;
+  left: 24px;
+  top: 16px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  pointer-events: none;
+}
+
+.strobe-led {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  opacity: 0.4;
+  transition:
+    background-color 0.4s ease,
+    opacity 0.4s ease;
+}
+
+.strobe-led.active {
+  background: var(--accent);
+  opacity: 1;
+}
+
+.strobe-label {
+  font-size: 8px;
+  letter-spacing: 0.16em;
+  color: var(--text-muted);
+  transition: color var(--transition-theme);
+}
+
+/* Platter Well */
+.platter-well {
+  position: absolute;
+  left: 39%;
+  top: 50%;
+  width: 58%;
+  aspect-ratio: 1 / 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 0, 0, 0.22) 66%, rgba(0, 0, 0, 0.08) 100%);
+  border: 1px solid var(--border-strong);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    border-color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.platter-well.drop-target {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+}
+
+.platter-outer-ring {
+  position: relative;
+  width: 96%;
+  height: 96%;
+  border-radius: 50%;
+  background: var(--platter-bg);
+  border: 1px solid var(--platter-ring);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform;
+  transition:
+    background-color var(--transition-theme),
+    border-color var(--transition-theme);
+}
+
+/* Machined strobe dots around the platter perimeter */
+.strobe-dots {
+  position: absolute;
+  inset: 2px;
+  border-radius: 50%;
+  border: 2px dotted rgba(210, 206, 196, 0.28);
+  pointer-events: none;
+}
+
+/* Matte rubber slipmat */
+.slipmat {
+  position: relative;
+  width: 93%;
+  height: 93%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, #1c1d1f 0%, #151618 72%, #111214 100%);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.slipmat-ring {
+  position: absolute;
+  width: 68%;
+  height: 68%;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.slipmat-ring.inner {
+  width: 34%;
+  height: 34%;
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
+.slipmat-hint {
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  color: rgba(235, 232, 224, 0.36);
+  transform: translateY(34px);
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+/* Vinyl Disc on Platter */
+.vinyl-disc {
+  position: absolute;
+  width: 94%;
+  height: 94%;
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.92);
+  box-shadow: var(--shadow-disc);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0d0e10;
+  will-change: transform, opacity;
+}
+
+.vinyl-disc.loaded {
+  opacity: 1;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.vinyl-grooves {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    repeating-radial-gradient(
+      circle at 50% 50%,
+      rgba(255, 255, 255, 0.045) 0px,
+      rgba(255, 255, 255, 0.045) 1px,
+      rgba(0, 0, 0, 0.25) 1.5px,
+      rgba(0, 0, 0, 0.25) 3.2px
+    ),
+    radial-gradient(circle at 50% 50%, #151618 0%, #0b0c0e 65%, #16171a 99%);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+/* Runout groove ring */
+.vinyl-grooves::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 42%;
+  height: 42%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.vinyl-label {
+  position: relative;
+  z-index: 2;
+  width: 34%;
+  height: 34%;
+  border-radius: 50%;
+  background: var(--label-bg, #d8d3c8);
+  color: var(--label-fg, #181818);
+  border: 1px solid rgba(0, 0, 0, 0.22);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 6px;
+  gap: 2px;
+}
+
+.label-num {
+  font-size: 8px;
+  letter-spacing: 0.14em;
+  opacity: 0.7;
+}
+
+.label-title {
+  font-family: var(--font-serif);
+  font-size: clamp(6.5px, 1.05vw, 9.5px);
+  line-height: 1.08;
+  letter-spacing: 0.03em;
+  max-width: 88%;
+  text-wrap: balance;
+}
+
+.label-spec {
+  font-size: 6px;
+  letter-spacing: 0.12em;
+  opacity: 0.6;
+  margin-top: 2px;
+}
+
+/* Fixed overhead light specular sheen over vinyl */
+.vinyl-sheen {
+  position: absolute;
+  width: 90%;
+  height: 90%;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  background: conic-gradient(
+    from 35deg at 50% 50%,
+    transparent 0deg,
+    rgba(255, 255, 255, 0.075) 26deg,
+    transparent 58deg,
+    transparent 180deg,
+    rgba(255, 255, 255, 0.055) 208deg,
+    transparent 240deg,
+    transparent 360deg
+  );
+}
+
+.vinyl-sheen.visible {
+  opacity: 1;
+}
+
+/* Center Brushed Steel Spindle */
+.spindle {
+  position: absolute;
+  z-index: 6;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #eceae4 0%, #8f8d87 65%, #4b4a46 100%);
+  border: 1px solid rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.spindle-cap {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.65);
+}
+
+/* ==========================================================================
+   Tonearm Assembly
+   ========================================================================== */
+.tonearm-bay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Cradle placed at angle -6 deg (x ~ 88.4%, y ~ 78%) */
+.tonearm-cradle {
+  position: absolute;
+  left: 88.2%;
+  top: 76.5%;
+  transform: translate(-50%, -50%);
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: transparent;
+  border: 1px solid var(--border);
+  pointer-events: auto;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.25s ease;
+}
+
+.tonearm-cradle:hover {
+  border-color: var(--accent);
+}
+
+.cradle-clip {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  border: 1.5px solid var(--metal-dark);
+  border-top-color: transparent;
+  transform: rotate(-6deg);
+}
+
+.cradle-label {
+  position: absolute;
+  bottom: -14px;
+  font-size: 7px;
+  letter-spacing: 0.14em;
+  color: var(--text-muted);
+}
+
+/* Pivot Base at (84%, 22%) */
+.tonearm-pivot-base {
+  position: absolute;
+  left: 84%;
+  top: 22%;
+  width: 13.5%;
+  aspect-ratio: 1 / 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 36%, var(--surface-elevated) 0%, var(--plinth-edge) 72%, var(--metal-dark) 100%);
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.24);
+  z-index: 10;
+  pointer-events: none;
+  transition:
+    background var(--transition-theme),
+    border-color var(--transition-theme);
+}
+
+.pivot-ring {
+  position: absolute;
+  inset: 18%;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  background: var(--knob-body);
+  transition: background-color var(--transition-theme);
+}
+
+/* Rotating Tonearm Tube */
+.tonearm-arm {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 14px;
+  /* Height is relative to pivot-base width (13.5% of plinth W).
+     Target arm length = 0.42 * W = 3.111 * pivot_width = 311% */
+  height: 311%;
+  transform-origin: 50% 0%;
+  transform: translate(-50%, 0) rotate(-6deg);
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
+  z-index: 12;
+  outline: none;
+}
+
+.tonearm-arm:active {
+  cursor: grabbing;
+}
+
+.tonearm-arm:focus-visible .headshell {
+  outline: 1px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.counterweight {
+  position: absolute;
+  left: 50%;
+  top: -22%;
+  width: 24px;
+  height: 28px;
+  transform: translateX(-50%);
+  border-radius: 3px;
+  background: linear-gradient(90deg, #525356 0%, #a5a6a9 42%, #444548 100%);
+  border: 1px solid rgba(0, 0, 0, 0.45);
+}
+
+.arm-tube {
+  position: absolute;
+  left: 50%;
+  top: -4%;
+  width: 6px;
+  height: 92%;
+  transform: translateX(-50%);
+  border-radius: 3px;
+  background: linear-gradient(90deg, #727477 0%, #d8d7d2 45%, #5c5d60 100%);
+  box-shadow: 3px 4px 10px rgba(0, 0, 0, 0.34);
+}
+
+.headshell {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 18px;
+  height: 34px;
+  transform-origin: 50% 10%;
+  transform: translateX(-50%) rotate(22deg);
+  transition: transform 0.2s ease;
+}
+
+.tonearm-arm.lifted .headshell {
+  filter: drop-shadow(0 6px 6px rgba(0, 0, 0, 0.35));
+}
+
+.headshell-lift {
+  position: absolute;
+  right: -7px;
+  top: 10px;
+  width: 9px;
+  height: 2px;
+  background: var(--metal);
+  border-radius: 1px;
+}
+
+.cartridge {
+  width: 100%;
+  height: 100%;
+  border-radius: 2px 2px 3px 3px;
+  background: #1c1d1f;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 4px;
+}
+
+.stylus-led {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  transition: background-color 0.25s ease;
+}
+
+.tonearm-arm.dropped .stylus-led {
+  background: var(--accent);
+}
+
+/* Tactile Cue Pill Button */
+.cue-pill {
+  position: absolute;
+  right: 16px;
+  bottom: 14px;
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 11px;
+  background: var(--surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+  border-radius: 2px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.cue-pill:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.cue-pill:not(:disabled):hover {
+  border-color: var(--accent);
+}
+
+.cue-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  transition: background-color 0.25s ease;
+}
+
+.cue-pill.active .cue-dot {
+  background: var(--accent);
+}
+
+/* ==========================================================================
+   Hardware Control Strip (3 Knobs + 1 Toggle Switch)
+   ========================================================================== */
+.hardware-strip {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1px 1fr 1px 1fr 1px 1fr;
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  padding: 12px 10px;
+  transition:
+    background-color var(--transition-theme),
+    border-color var(--transition-theme);
+}
+
+.control-divider {
+  width: 1px;
+  height: 48px;
+  background: var(--border);
+  transition: background-color var(--transition-theme);
+}
+
+.control-module {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 6px;
+}
+
+/* Rotary Knob */
+.rotary-knob {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: ns-resize;
+  touch-action: none;
+  outline: none;
+}
+
+.knob-ticks {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: repeating-conic-gradient(
+    from -135deg,
+    var(--border-strong) 0deg 1.6deg,
+    transparent 1.6deg 27deg
+  );
+  -webkit-mask: radial-gradient(circle, transparent 62%, #000 63%, #000 96%, transparent 97%);
+  mask: radial-gradient(circle, transparent 62%, #000 63%, #000 96%, transparent 97%);
+  /* Clip bottom opening between +135deg and -135deg */
+  clip-path: polygon(0 0, 100% 0, 100% 94%, 50% 50%, 0 94%);
+}
+
+.knob-cap {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, var(--knob-cap) 0%, var(--knob-body) 80%);
+  border: 1px solid var(--border-strong);
+  box-shadow:
+    0 4px 10px rgba(0, 0, 0, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  will-change: transform;
+  transition:
+    background var(--transition-theme),
+    border-color var(--transition-theme);
+}
+
+.rotary-knob:focus-visible .knob-cap {
+  border-color: var(--accent);
+}
+
+.knob-indicator {
+  position: absolute;
+  left: 50%;
+  top: 4px;
+  width: 2px;
+  height: 11px;
+  transform: translateX(-50%);
+  border-radius: 1px;
+  background: var(--accent);
+  transition: background-color var(--transition-theme);
+}
+
+.control-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+}
+
+.control-name {
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  color: var(--text-secondary);
+  transition: color var(--transition-theme);
+}
+
+.control-readout {
+  font-size: 10px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+  transition: color var(--transition-theme);
+}
+
+/* 33 / 45 RPM Rocker Switch */
+.rpm-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 52px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0 4px;
+  font-family: var(--font-mono);
+  outline: none;
+}
+
+.rpm-opt {
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  transition: color 0.2s ease;
+}
+
+.rpm-opt.active {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.rpm-rocker {
+  position: relative;
+  width: 36px;
+  height: 20px;
+  border-radius: 2px;
+  background: var(--knob-body);
+  border: 1px solid var(--border-strong);
+  display: flex;
+  align-items: center;
+  padding: 2px;
+}
+
+.rpm-rocker-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 1px;
+  background: var(--metal);
+  border: 1px solid rgba(0, 0, 0, 0.35);
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rpm-toggle[aria-checked="true"] .rpm-rocker-thumb {
+  transform: translateX(16px);
+}
+
+.rpm-toggle:focus-visible .rpm-rocker {
+  border-color: var(--accent);
+}
+
+/* ==========================================================================
+   Record Sleeve Dock
+   ========================================================================== */
+.sleeve-dock-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  transition: border-color var(--transition-theme);
+}
+
+.dock-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.dock-label {
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  color: var(--text-muted);
+  transition: color var(--transition-theme);
+}
+
+.eject-btn {
+  background: transparent;
+  border: 1px solid var(--border-strong);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  padding: 3px 9px;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.eject-btn:hover {
+  border-color: var(--accent);
+  color: var(--text-primary);
+}
+
+.sleeve-dock {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+/* Individual Record Sleeve */
+.record-sleeve {
+  position: relative;
+  padding-top: 22px; /* Room for vinyl disc to peek out on hover */
+  cursor: grab;
+  touch-action: none;
+}
+
+.record-sleeve:active {
+  cursor: grabbing;
+}
+
+.sleeve-pocket {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -96px;
+  bottom: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.sleeve-disc-peek {
+  position: absolute;
+  left: 50%;
+  top: 120px;
+  width: 72%;
+  aspect-ratio: 1 / 1;
+  transform: translate(-50%, 0);
+  border-radius: 50%;
+  background:
+    repeating-radial-gradient(
+      circle at 50% 50%,
+      rgba(255, 255, 255, 0.05) 0px,
+      rgba(255, 255, 255, 0.05) 1px,
+      #0c0d0f 1.5px,
+      #0c0d0f 3.5px
+    );
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.25s ease;
+}
+
+.sleeve-disc-peek::after {
+  content: "";
+  width: 34%;
+  height: 34%;
+  border-radius: 50%;
+  background: var(--sleeve-accent, #c85214);
+  border: 1px solid rgba(0, 0, 0, 0.25);
+}
+
+.record-sleeve:hover .sleeve-disc-peek,
+.record-sleeve:focus-visible .sleeve-disc-peek {
+  transform: translate(-50%, -68px);
+}
+
+.record-sleeve.is-loaded .sleeve-disc-peek {
+  opacity: 0.14;
+  transform: translate(-50%, 6px);
+}
+
+.sleeve-jacket {
+  position: relative;
+  z-index: 2;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 12px 13px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  min-height: 82px;
+  gap: 8px;
+  transition:
+    background-color var(--transition-theme),
+    border-color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.record-sleeve:hover .sleeve-jacket {
+  border-color: var(--border-strong);
+}
+
+.record-sleeve.is-loaded .sleeve-jacket {
+  border-color: var(--accent);
+}
+
+.sleeve-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.sleeve-num {
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  color: var(--text-muted);
+}
+
+.sleeve-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+}
+
+.sleeve-title {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--text-primary);
+  transition: color var(--transition-theme);
+}
+
+.sleeve-sub {
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  color: var(--text-secondary);
+  transition: color var(--transition-theme);
+}
+
+/* Floating Drag Ghost */
+.drag-vinyl-ghost {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 100;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.86);
+  box-shadow: 0 22px 46px rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform, opacity;
+  transition: opacity 0.14s ease;
+}
+
+.drag-vinyl-ghost.active {
+  opacity: 0.96;
+}
+
+.ghost-spindle-hole {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--bg);
+  z-index: 3;
+}
+
+/* ==========================================================================
+   Responsive Adjustments
+   ========================================================================== */
+@media (max-width: 820px) {
+  .app-shell {
+    padding: 14px 16px 18px;
+    gap: 12px;
+  }
+
+  .topbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .telemetry-strip {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .telemetry-cell {
+    flex: 1;
+    min-width: 68px;
+    padding: 5px 8px;
+  }
+
+  .sleeve-dock {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+}
+
+@media (max-width: 520px) {
+  .hide-sm {
+    display: none;
+  }
+
+  .hardware-strip {
+    grid-template-columns: 1fr 1px 1fr;
+    row-gap: 12px;
+    padding: 12px 8px;
+  }
+
+  .hardware-strip .control-divider:nth-of-type(2) {
+    display: none;
+  }
+
+  .plinth-engraving {
+    left: 14px;
+    bottom: 10px;
+  }
+
+  .engraving-sub {
+    font-size: 11px;
+  }
+
+  .strobe-housing {
+    left: 14px;
+    top: 10px;
+  }
+
+  .cradle-label {
+    display: none;
+  }
+
+  .cue-pill {
+    right: 54px;
+    bottom: 8px;
+    padding: 5px 8px;
+  }
+}
